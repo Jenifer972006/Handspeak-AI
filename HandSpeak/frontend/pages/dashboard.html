@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandSpeak AI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+<div class="bg-decoration">
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+</div>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">🤟</div>
+      <div class="brand-text">
+        <h3>HandSpeak AI</h3>
+        <p>Breaking Barriers</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <button class="nav-item active" onclick="showSection('home')">
+          <span class="nav-icon">🏠</span> Dashboard
+        </button>
+        <button class="nav-item" onclick="showSection('sign')">
+          <span class="nav-icon">🤟</span> Sign Language
+        </button>
+        <button class="nav-item" onclick="showSection('voice')">
+          <span class="nav-icon">🎤</span> Voice Assist
+        </button>
+        <button class="nav-item" onclick="showSection('translate')">
+          <span class="nav-icon">🌐</span> Text to Sign
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Healthcare</div>
+        <button class="nav-item" onclick="showSection('chatbot')">
+          <span class="nav-icon">🏥</span> Medical Chatbot
+        </button>
+        <button class="nav-item" onclick="showSection('patients')">
+          <span class="nav-icon">👥</span> Patient Records
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Learn</div>
+        <button class="nav-item" onclick="showSection('dictionary')">
+          <span class="nav-icon">📖</span> Sign Dictionary
+        </button>
+        <button class="nav-item" onclick="showSection('learn')">
+          <span class="nav-icon">📚</span> Learn Signs
+        </button>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">🤟</div>
+        <div class="user-details">
+          <p class="user-name" id="sidebarUserName">User</p>
+          <p class="user-role" id="sidebarUserRole">Member</p>
+        </div>
+      </div>
+      <button class="btn-secondary" style="width:100%;margin-top:0.75rem;font-size:0.8rem" onclick="logout()">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSubtitle">Welcome to HandSpeak AI</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-selector" id="globalLangSelector">
+          <button class="lang-btn active" onclick="setGlobalLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setGlobalLang('ta', this)">தமிழ்</button>
+          <button class="lang-btn" onclick="setGlobalLang('hi', this)">हिंदी</button>
+          <button class="lang-btn" onclick="setGlobalLang('te', this)">తెలుగు</button>
+          <button class="lang-btn" onclick="setGlobalLang('kn', this)">ಕನ್ನಡ</button>
+          <button class="lang-btn" onclick="setGlobalLang('ml', this)">മലയാളം</button>
+        </div>
+        <button class="btn-secondary" style="padding:0.5rem 0.75rem" onclick="toggleSidebar()">☰</button>
+      </div>
+    </div>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section class="page-section active" id="section-home">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🤟</div>
+          <div><div class="stat-value" id="statSigns">247</div><div class="stat-label">Signs Translated</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎤</div>
+          <div><div class="stat-value" id="statVoice">83</div><div class="stat-label">Voice Sessions</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div><div class="stat-value" id="statPatients">0</div><div class="stat-label">Patients Registered</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div><div class="stat-value" id="statChats">12</div><div class="stat-label">Chat Sessions</div></div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:1.5rem">Communication Tools</h3>
+      <div class="comm-grid">
+        <div class="comm-card" onclick="showSection('sign')">
+          <div class="card-icon">🤟</div>
+          <h3>Sign Language Detection</h3>
+          <p>Use your camera to detect sign language and convert it to text & speech in real-time</p>
+          <br><span class="badge badge-teal">Camera Required</span>
+        </div>
+        <div class="comm-card" onclick="showSection('translate')">
+          <div class="card-icon">✍️</div>
+          <h3>Text / Speech to Sign</h3>
+          <p>Type or speak a message and watch our AI avatar perform the sign language</p>
+          <br><span class="badge badge-gold">AI Avatar</span>
+        </div>
+        <div class="comm-card" onclick="showSection('voice')">
+          <div class="card-icon">🎙️</div>
+          <h3>Voice Assist</h3>
+          <p>Full voice-based communication for visually impaired users — speak and listen</p>
+          <br><span class="badge badge-teal">Accessibility</span>
+        </div>
+        <div class="comm-card" onclick="showSection('chatbot')">
+          <div class="card-icon">🏥</div>
+          <h3>Medical Chatbot</h3>
+          <p>Ask health questions and get guidance on symptoms, remedies, and medications</p>
+          <br><span class="badge badge-gold">Healthcare</span>
+        </div>
+        <div class="comm-card" onclick="showSection('patients')">
+          <div class="card-icon">📋</div>
+          <h3>Patient Records</h3>
+          <p>Register and manage patient information, contact details, and medical history</p>
+          <br><span class="badge badge-teal">Hospital</span>
+        </div>
+        <div class="comm-card" onclick="showSection('dictionary')">
+          <div class="card-icon">📖</div>
+          <h3>Sign Dictionary</h3>
+          <p>Browse our comprehensive ISL (Indian Sign Language) dictionary with hand emoji visuals</p>
+          <br><span class="badge badge-gold">Learn ISL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SIGN LANGUAGE SECTION ===== -->
+    <section class="page-section" id="section-sign">
+      <div class="card" style="margin-bottom:1.5rem">
+        <p style="color:var(--text-muted);font-size:0.9rem">
+          🤟 <strong>How to use:</strong> Allow camera access, then sign in front of the camera. The system will detect your hand gestures and translate them to text and speech. Currently supports ISL alphabet fingerspelling and common words.
+        </p>
+      </div>
+
+      <div class="camera-section">
+        <div>
+          <h3 style="margin-bottom:1rem">📷 Your Camera</h3>
+          <div class="camera-box" id="cameraBox">
+            <video id="cameraVideo" autoplay muted playsinline></video>
+            <canvas id="cameraCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%"></canvas>
+            <div class="camera-overlay">
+              <span class="camera-label">Live Feed</span>
+              <span class="camera-status" id="detectionStatus">Initializing...</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:1rem">
+            <button class="btn-teal" id="startCamBtn" onclick="startCamera()">📷 Start Camera</button>
+            <button class="btn-secondary" id="stopCamBtn" onclick="stopCamera()" style="display:none">⏹ Stop</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:1rem">🤟 Sign Output</h3>
+          <div class="card" style="min-height:200px">
+            <div id="detectedSign" style="font-size:3rem;text-align:center;padding:1rem;min-height:80px">🙌</div>
+            <div style="border-top:1px solid var(--card-border);padding-top:1rem">
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem">DETECTED TEXT</p>
+              <div id="detectedText" style="font-size:1.1rem;min-height:2rem;color:var(--teal)">—</div>
+            </div>
+            <div style="margin-top:1rem">
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem">SENTENCE BUILDER</p>
+              <div id="sentenceBuffer" style="font-size:1rem;min-height:2rem;padding:0.5rem;background:rgba(255,255,255,0.03);border-radius:8px;word-break:break-word"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap">
+            <button class="btn-teal" onclick="speakDetected()">🔊 Speak Text</button>
+            <button class="btn-secondary" onclick="clearSentence()">🗑️ Clear</button>
+            <button class="btn-secondary" onclick="addSpace()">⎵ Space</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual gesture input -->
+      <div class="card" style="margin-top:1rem">
+        <h3 style="margin-bottom:1rem">⌨️ Manual Sign Test (Demo)</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem">Type a letter or word to see its sign representation:</p>
+        <div style="display:flex;gap:0.75rem">
+          <input type="text" id="manualSignInput" placeholder="Type a word (e.g. hello, doctor, help...)" style="flex:1;padding:0.8rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:8px;color:var(--text)" />
+          <button class="btn-teal" onclick="lookupSign()">🔍 Show Sign</button>
+        </div>
+        <div id="manualSignResult" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <!-- ===== TEXT TO SIGN SECTION ===== -->
+    <section class="page-section" id="section-translate">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:1rem">✍️ Enter Message</h3>
+            <div style="margin-bottom:1rem">
+              <label style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Input Method</label>
+              <div style="display:flex;gap:0.5rem;margin-top:0.5rem">
+                <button class="lang-btn active" id="typeBtn" onclick="switchInput('type')">⌨️ Type</button>
+                <button class="lang-btn" id="speakBtn" onclick="switchInput('speak')">🎤 Speak</button>
+              </div>
+            </div>
+            <textarea id="translateInput" rows="5" placeholder="Type your message here..." style="width:100%;padding:0.9rem;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;resize:vertical"></textarea>
+            <div id="micStatus" style="display:none;padding:0.75rem;background:rgba(233,69,96,0.1);border-radius:8px;margin-top:0.5rem;color:#fca5a5;font-size:0.9rem">
+              🔴 Listening... speak now
+            </div>
+            <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap">
+              <button class="btn-primary" onclick="translateToSign()" style="flex:1">🤟 Convert to Sign</button>
+              <button class="btn-secondary" onclick="clearTranslate()">🗑️ Clear</button>
+            </div>
+          </div>
+
+          <!-- Sign sequence display -->
+          <div class="card" style="margin-top:1rem">
+            <h3 style="margin-bottom:1rem">Sign Sequence</h3>
+            <div id="signSequence" style="display:flex;flex-wrap:wrap;gap:0.75rem;min-height:60px"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:1rem">🤖 AI Avatar</h3>
+          <div class="avatar-display" id="avatarDisplay">
+            <div class="avatar-body" id="avatarBody">🧑</div>
+            <div class="avatar-hands" id="avatarHands">
+              <span id="leftHand">🤚</span>
+              <span id="rightHand">✋</span>
+            </div>
+            <div class="avatar-text" id="avatarText">Ready to sign...</div>
+            <div id="avatarProgress" style="width:100%;margin-top:1rem"></div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="btn-teal" id="playSignBtn" onclick="playSignSequence()" style="display:none">▶️ Play</button>
+            <button class="btn-secondary" id="pauseSignBtn" onclick="pauseSign()" style="display:none">⏸ Pause</button>
+            <button class="btn-secondary" onclick="replaySign()">🔄 Replay</button>
+          </div>
+
+          <div class="card" style="margin-top:1rem">
+            <h3 style="margin-bottom:0.5rem">Speed Control</h3>
+            <input type="range" id="signSpeed" min="500" max="3000" value="1200" style="width:100%;accent-color:var(--teal)" />
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted)"><span>Fast</span><span>Slow</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VOICE ASSIST SECTION ===== -->
+    <section class="page-section" id="section-voice">
+      <div class="card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(0,212,170,0.1),rgba(124,58,237,0.1));border-color:rgba(0,212,170,0.3)">
+        <div style="display:flex;align-items:center;gap:1rem">
+          <span style="font-size:3rem">🦯</span>
+          <div>
+            <h3>Voice Assist Mode</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem">Designed for visually impaired users. Speak your message and receive audio responses. All interactions are voice-first.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        <div class="card" style="text-align:center">
+          <h3 style="margin-bottom:1.5rem">🎤 Voice Input</h3>
+          <div id="voiceVisualizer" style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:3rem;cursor:pointer;transition:all 0.3s;box-shadow:0 0 0 0 rgba(0,212,170,0.4)" onclick="toggleVoice()">
+            🎙️
+          </div>
+          <p id="voiceStatus" style="color:var(--text-muted);margin-bottom:1rem">Tap the microphone to start speaking</p>
+          <div id="voiceTranscript" style="min-height:60px;padding:1rem;background:rgba(255,255,255,0.03);border-radius:8px;font-size:0.95rem;text-align:left;color:var(--text-muted)">Your speech will appear here...</div>
+          <div style="display:flex;gap:0.75rem;margin-top:1rem">
+            <button class="btn-teal" onclick="toggleVoice()" id="voiceToggleBtn" style="flex:1">🎤 Start Speaking</button>
+            <button class="btn-secondary" onclick="speakResponse()">🔊 Read Response</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:1rem">🔊 Audio Response</h3>
+          <div id="voiceResponse" style="min-height:200px;padding:1rem;background:rgba(255,255,255,0.03);border-radius:8px;font-size:0.95rem;line-height:1.7;color:var(--text-muted)">
+            Response will appear here and be read aloud automatically...
+          </div>
+          <div style="margin-top:1rem">
+            <h4 style="font-size:0.9rem;margin-bottom:0.5rem">Quick Voice Commands</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+              <button class="lang-btn" onclick="voiceCommand('hello')">👋 Hello</button>
+              <button class="lang-btn" onclick="voiceCommand('help')">🆘 Help</button>
+              <button class="lang-btn" onclick="voiceCommand('doctor')">👨‍⚕️ Doctor</button>
+              <button class="lang-btn" onclick="voiceCommand('medicine')">💊 Medicine</button>
+              <button class="lang-btn" onclick="voiceCommand('water')">💧 Water</button>
+              <button class="lang-btn" onclick="voiceCommand('pain')">🤕 Pain</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEDICAL CHATBOT SECTION ===== -->
+    <section class="page-section" id="section-chatbot">
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:1.5rem;align-items:start">
+        <div>
+          <div class="chatbot-container">
+            <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--card-border);display:flex;align-items:center;gap:0.75rem">
+              <span style="font-size:1.5rem">🏥</span>
+              <div>
+                <h3 style="font-size:1rem;margin:0">MediBot — Medical Assistant</h3>
+                <p style="font-size:0.75rem;color:var(--text-muted)">Ask about symptoms, remedies & medications</p>
+              </div>
+              <span class="badge badge-teal" style="margin-left:auto">🟢 Online</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg bot">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">
+                  <strong>Hello! I'm MediBot 👋</strong><br>
+                  I can help you with health questions, symptoms, and basic medical guidance. What are you experiencing today?<br><br>
+                  <span style="font-size:0.8rem;color:var(--text-muted)">⚠️ I provide general health information only. Always consult a qualified doctor for diagnosis.</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <button onclick="chatVoiceInput()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;padding:0.3rem" title="Voice input">🎤</button>
+              <input type="text" id="chatInput" placeholder="Describe your symptoms..." onkeydown="if(event.key==='Enter')sendChatMessage()" />
+              <button class="chat-send" onclick="sendChatMessage()">➤</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:1rem">
+            <h4 style="margin-bottom:0.75rem">🩺 Quick Symptoms</h4>
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have a fever')">🌡️ Fever</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have a headache')">🤕 Headache</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have cough')">😮‍💨 Cough</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have diabetes')">🩸 Diabetes</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have high blood pressure')">❤️ Blood Pressure</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have stomach pain')">🤢 Stomach Pain</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I feel anxious and stressed')">😰 Anxiety</button>
+              <button class="lang-btn" style="text-align:left" onclick="quickChat('I have a cold and runny nose')">🤧 Cold / Flu</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:0.75rem">🌐 Chat Language</h4>
+            <div style="display:flex;flex-direction:column;gap:0.4rem">
+              <button class="lang-btn active" id="chatLangEn" onclick="setChatLang('en')">English</button>
+              <button class="lang-btn" id="chatLangTa" onclick="setChatLang('ta')">தமிழ் Tamil</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PATIENTS SECTION ===== -->
+    <section class="page-section" id="section-patients">
+      <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap">
+        <button class="btn-primary" style="width:auto" onclick="openPatientModal()">➕ Register Patient</button>
+        <button class="btn-secondary" onclick="loadPatients()">🔄 Refresh</button>
+        <input type="text" id="patientSearch" placeholder="🔍 Search patients..." oninput="filterPatients()" style="flex:1;min-width:200px;padding:0.7rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:50px;color:var(--text)" />
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem">
+        <div class="stat-card"><div class="stat-icon">👥</div><div><div class="stat-value" id="ptTotal">0</div><div class="stat-label">Total Patients</div></div></div>
+        <div class="stat-card"><div class="stat-icon">🟢</div><div><div class="stat-value" id="ptActive">0</div><div class="stat-label">Active</div></div></div>
+        <div class="stat-card"><div class="stat-icon">🔴</div><div><div class="stat-value" id="ptCritical">0</div><div class="stat-label">Critical</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h3>Patient Records</h3>
+          <button class="btn-secondary" onclick="exportPatients()">📥 Export</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table" id="patientsTable">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Mobile</th>
+                <th>Condition</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsBody">
+              <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:2rem">No patients registered yet. Click "Register Patient" to add one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DICTIONARY SECTION ===== -->
+    <section class="page-section" id="section-dictionary">
+      <div class="card" style="margin-bottom:1.5rem">
+        <div style="display:flex;gap:0.75rem;align-items:center">
+          <input type="text" id="dictSearch" placeholder="🔍 Search sign words (e.g. hello, help, doctor...)" oninput="searchDictionary()" style="flex:1;padding:0.8rem 1.2rem;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:50px;color:var(--text)" />
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap" id="dictCategories">
+          <button class="lang-btn active" onclick="filterDict('all', this)">All</button>
+          <button class="lang-btn" onclick="filterDict('greetings', this)">Greetings</button>
+          <button class="lang-btn" onclick="filterDict('medical', this)">Medical</button>
+          <button class="lang-btn" onclick="filterDict('family', this)">Family</button>
+          <button class="lang-btn" onclick="filterDict('numbers', this)">Numbers</button>
+        </div>
+      </div>
+
+      <!-- Alphabet row -->
+      <div class="card" style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:1rem">ISL Alphabet (Fingerspelling)</h3>
+        <div id="alphabetGrid" style="display:flex;flex-wrap:wrap;gap:0.5rem"></div>
+      </div>
+
+      <!-- Words grid -->
+      <div id="dictGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem"></div>
+    </section>
+
+    <!-- ===== LEARN SECTION ===== -->
+    <section class="page-section" id="section-learn">
+      <div class="card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(0,212,170,0.1));border-color:rgba(124,58,237,0.3)">
+        <h3>📚 Learn Indian Sign Language</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Practice and learn ISL with interactive lessons. Start from basics and build your sign vocabulary.</p>
+      </div>
+
+      <div id="learnContent" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem"></div>
+
+      <div class="card" style="margin-top:1.5rem" id="practiceCard" style="display:none">
+        <h3 style="margin-bottom:1rem">🎯 Practice Quiz</h3>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem">What sign is this?</p>
+        <div id="quizSign" style="font-size:5rem;text-align:center;margin:1rem 0"></div>
+        <div id="quizOptions" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem"></div>
+        <div id="quizFeedback" style="margin-top:1rem;text-align:center;font-size:1.1rem"></div>
+        <button class="btn-teal" style="margin-top:1rem;width:100%" onclick="nextQuiz()">Next Question →</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- PATIENT MODAL -->
+<div class="modal-overlay hidden" id="patientModal">
+  <div class="modal" style="max-width:650px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <h3>Register New Patient</h3>
+      <button onclick="closePatientModal()" style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer">✕</button>
+    </div>
+    <form onsubmit="savePatient(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="ptName" required placeholder="Patient name" /></div>
+        <div class="form-group"><label>Age *</label><input type="number" id="ptAge" required placeholder="Age" min="1" max="120" /></div>
+        <div class="form-group"><label>Gender</label><select id="ptGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="form-group"><label>Blood Group</label><select id="ptBlood"><option value="">Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="form-group"><label>Mobile *</label><input type="tel" id="ptMobile" required placeholder="+91 XXXXXXXXXX" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="ptEmail" placeholder="patient@email.com" /></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Address</label><input type="text" id="ptAddress" placeholder="Full address" /></div>
+        <div class="form-group"><label>City</label><input type="text" id="ptCity" placeholder="City" /></div>
+        <div class="form-group"><label>State</label><input type="text" id="ptState" placeholder="State" /></div>
+        <div class="form-group"><label>Ward / Room</label><input type="text" id="ptWard" placeholder="Ward no / Room" /></div>
+        <div class="form-group"><label>Doctor Assigned</label><input type="text" id="ptDoctor" placeholder="Doctor name" /></div>
+        <div class="form-group"><label>Communication Type</label>
+          <select id="ptCommType">
+            <option value="normal">Normal</option>
+            <option value="hearing_impaired">Hearing Impaired</option>
+            <option value="visually_impaired">Visually Impaired</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Status</label>
+          <select id="ptStatus"><option value="active">Active</option><option value="critical">Critical</option><option value="discharged">Discharged</option></select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1"><label>Medical Notes</label><textarea id="ptNotes" rows="3" placeholder="Symptoms, conditions, medications..." style="width:100%;padding:0.8rem;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:8px;color:var(--text);font-family:inherit"></textarea></div>
+        <!-- Emergency Contact -->
+        <div class="form-group"><label>Emergency Contact Name</label><input type="text" id="ptEcName" placeholder="Name" /></div>
+        <div class="form-group"><label>Emergency Mobile</label><input type="tel" id="ptEcMobile" placeholder="+91 XXXXXXXXXX" /></div>
+      </div>
+      <div id="ptError" class="error-msg hidden"></div>
+      <div style="display:flex;gap:0.75rem;margin-top:1rem">
+        <button type="button" class="btn-secondary" onclick="closePatientModal()">Cancel</button>
+        <button type="submit" class="btn-primary" id="savePtBtn">💾 Register Patient</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../js/config.js"></script>
+<script src="../js/sign-data.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/sign-detect.js"></script>
+<script src="../js/chatbot.js"></script>
+<script src="../js/patients.js"></script>
+<script src="../js/dictionary.js"></script>
+</body>
+</html>

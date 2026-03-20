@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandSpeak AI — Breaking Communication Barriers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body class="page-login">
+  <div class="bg-decoration">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-brand">
+      <div class="brand-logo">🤟</div>
+      <h1 class="brand-name">HandSpeak <span>AI</span></h1>
+      <p class="brand-tagline">Breaking Barriers, Building Bridges</p>
+      <div class="brand-features">
+        <span>🏥 Healthcare</span>
+        <span>📚 Education</span>
+        <span>🏠 Families</span>
+      </div>
+    </div>
+
+    <div class="auth-card" id="loginCard">
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+        <h2>Welcome Back</h2>
+        <p class="form-subtitle">Sign in to continue your communication journey</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pwd" onclick="togglePwd('loginPassword')">👁️</button>
+          </div>
+        </div>
+        <div id="loginError" class="error-msg hidden"></div>
+        <button type="submit" class="btn-primary" id="loginBtn">
+          <span>Sign In</span>
+          <span class="btn-icon">→</span>
+        </button>
+        <p class="switch-text">New here? <a href="#" onclick="switchTab('register')">Create an account</a></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+        <h2>Create Account</h2>
+        <p class="form-subtitle">Join HandSpeak AI — communication for everyone</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" id="regEmail" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regConfirm" placeholder="Confirm your password" required />
+          </div>
+        </div>
+        <div id="regError" class="error-msg hidden"></div>
+        <button type="submit" class="btn-primary" id="regBtn">
+          <span>Create Account</span>
+          <span class="btn-icon">→</span>
+        </button>
+        <p class="switch-text">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

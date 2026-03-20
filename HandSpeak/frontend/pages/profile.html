@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandSpeak AI — Setup Your Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .profile-page {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;
+    }
+    .profile-wrapper { position: relative; z-index: 1; max-width: 700px; width: 100%; }
+    .profile-header { text-align: center; margin-bottom: 2rem; }
+    .profile-header .logo { font-size: 3rem; }
+    .profile-header h1 { font-size: 2rem; margin: 0.5rem 0; }
+    .profile-header p { color: var(--text-muted); }
+    .steps { display: flex; gap: 0; margin-bottom: 2rem; background: rgba(255,255,255,0.05); border-radius: 50px; padding: 4px; }
+    .step { flex: 1; text-align: center; padding: 0.5rem; border-radius: 50px; font-size: 0.8rem; color: var(--text-muted); transition: all 0.3s; }
+    .step.active { background: linear-gradient(135deg, var(--teal), #00b894); color: #000; font-weight: 600; }
+    .step.done { color: var(--teal); }
+    .profile-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2.5rem; backdrop-filter: blur(30px); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-grid .full { grid-column: 1/-1; }
+    .comm-types { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+    .comm-type-card { border: 2px solid var(--card-border); border-radius: var(--radius); padding: 1.2rem; cursor: pointer; transition: var(--transition); text-align: center; }
+    .comm-type-card:hover, .comm-type-card.selected { border-color: var(--teal); background: rgba(0,212,170,0.08); }
+    .comm-type-card .ct-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .comm-type-card h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .comm-type-card p { font-size: 0.78rem; color: var(--text-muted); }
+    .lang-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .lang-option { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 20px; cursor: pointer; font-size: 0.82rem; transition: var(--transition); }
+    .lang-option.selected { border-color: var(--teal); background: rgba(0,212,170,0.15); color: var(--teal); }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(15px); } to { opacity:1; transform: none; } }
+    .btn-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .comm-types { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="profile-page">
+  <div class="bg-decoration">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+  </div>
+
+  <div class="profile-wrapper">
+    <div class="profile-header">
+      <div class="logo">🤟</div>
+      <h1>Complete Your Profile</h1>
+      <p>Help us personalize your HandSpeak experience</p>
+    </div>
+
+    <div class="steps">
+      <div class="step active" id="step1Ind">1. Personal</div>
+      <div class="step" id="step2Ind">2. Communication</div>
+      <div class="step" id="step3Ind">3. Language</div>
+    </div>
+
+    <div class="profile-card">
+      <!-- Step 1: Personal Details -->
+      <div class="form-step active" id="step1">
+        <h2 style="margin-bottom:0.3rem">Personal Details</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem">Tell us about yourself</p>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Full Name *</label>
+            <input type="text" id="pName" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Age *</label>
+            <input type="number" id="pAge" placeholder="Age" min="1" max="120" required />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="pGender">
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Address</label>
+            <input type="text" id="pAddress" placeholder="Street address" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="pCity" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <select id="pState">
+              <option value="">Select state</option>
+              <option>Tamil Nadu</option><option>Maharashtra</option><option>Karnataka</option>
+              <option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option>
+              <option>West Bengal</option><option>Gujarat</option><option>Rajasthan</option>
+              <option>Uttar Pradesh</option><option>Delhi</option><option>Punjab</option>
+              <option>Haryana</option><option>Madhya Pradesh</option><option>Bihar</option>
+              <option>Odisha</option><option>Assam</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pincode</label>
+            <input type="text" id="pPincode" placeholder="6-digit pincode" maxlength="6" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="pMobile" placeholder="+91 XXXXXXXXXX" required />
+          </div>
+          <div class="form-group full">
+            <label>Role</label>
+            <select id="pRole">
+              <option value="other">General User</option>
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+              <option value="nurse">Nurse</option>
+              <option value="family">Family Member</option>
+              <option value="student">Student</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="goStep(2)">Continue <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- Step 2: Communication Type -->
+      <div class="form-step" id="step2">
+        <h2 style="margin-bottom:0.3rem">Communication Needs</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem">How would you like to communicate?</p>
+        <div class="comm-types">
+          <div class="comm-type-card selected" onclick="selectCommType('hearing_impaired', this)">
+            <div class="ct-icon">🤟</div>
+            <h4>Hearing Impaired</h4>
+            <p>Use sign language & text communication</p>
+          </div>
+          <div class="comm-type-card" onclick="selectCommType('visually_impaired', this)">
+            <div class="ct-icon">🦯</div>
+            <h4>Visually Impaired</h4>
+            <p>Voice-first audio communication</p>
+          </div>
+          <div class="comm-type-card" onclick="selectCommType('both', this)">
+            <div class="ct-icon">♿</div>
+            <h4>Both</h4>
+            <p>Multi-modal accessible communication</p>
+          </div>
+          <div class="comm-type-card" onclick="selectCommType('normal', this)">
+            <div class="ct-icon">👨‍💻</div>
+            <h4>Standard User</h4>
+            <p>Full platform access for helpers</p>
+          </div>
+        </div>
+        <input type="hidden" id="pCommType" value="hearing_impaired" />
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Continue <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Language -->
+      <div class="form-step" id="step3">
+        <h2 style="margin-bottom:0.3rem">Preferred Language</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem">Select your primary language for communication</p>
+        <div class="lang-grid">
+          <div class="lang-option selected" onclick="selectLang('en', this)">🇬🇧 English</div>
+          <div class="lang-option" onclick="selectLang('ta', this)">🏳️ Tamil</div>
+          <div class="lang-option" onclick="selectLang('hi', this)">🏳️ Hindi</div>
+          <div class="lang-option" onclick="selectLang('kn', this)">🏳️ Kannada</div>
+          <div class="lang-option" onclick="selectLang('te', this)">🏳️ Telugu</div>
+          <div class="lang-option" onclick="selectLang('ml', this)">🏳️ Malayalam</div>
+          <div class="lang-option" onclick="selectLang('bn', this)">🏳️ Bengali</div>
+          <div class="lang-option" onclick="selectLang('mr', this)">🏳️ Marathi</div>
+          <div class="lang-option" onclick="selectLang('gu', this)">🏳️ Gujarati</div>
+          <div class="lang-option" onclick="selectLang('pa', this)">🏳️ Punjabi</div>
+          <div class="lang-option" onclick="selectLang('ur', this)">🏳️ Urdu</div>
+          <div class="lang-option" onclick="selectLang('or', this)">🏳️ Odia</div>
+        </div>
+        <input type="hidden" id="pLang" value="en" />
+        <div id="profileError" class="error-msg hidden" style="margin-top:1rem"></div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+          <button class="btn-primary" id="saveProfileBtn" onclick="saveProfile()">
+            <span>Complete Registration</span><span>🎉</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script>
+    requireAuth();
+    let currentStep = 1;
+
+    function goStep(n) {
+      // Validate step 1
+      if (n > 1 && currentStep === 1) {
+        const name = document.getElementById('pName').value;
+        const mobile = document.getElementById('pMobile').value;
+        if (!name || !mobile) { showToast('Please fill Name and Mobile', 'error'); return; }
+      }
+      currentStep = n;
+      document.querySelectorAll('.form-step').forEach((s, i) => s.classList.toggle('active', i + 1 === n));
+      ['step1Ind','step2Ind','step3Ind'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('active', i + 1 === n);
+        el.classList.toggle('done', i + 1 < n);
+      });
+    }
+
+    function selectCommType(type, el) {
+      document.querySelectorAll('.comm-type-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('pCommType').value = type;
+    }
+
+    function selectLang(lang, el) {
+      document.querySelectorAll('.lang-option').forEach(l => l.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('pLang').value = lang;
+    }
+
+    async function saveProfile() {
+      const btn = document.getElementById('saveProfileBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div>';
+      const data = {
+        name: document.getElementById('pName').value,
+        age: parseInt(document.getElementById('pAge').value),
+        gender: document.getElementById('pGender').value,
+        address: document.getElementById('pAddress').value,
+        city: document.getElementById('pCity').value,
+        state: document.getElementById('pState').value,
+        pincode: document.getElementById('pPincode').value,
+        mobile: document.getElementById('pMobile').value,
+        communicationType: document.getElementById('pCommType').value,
+        preferredLanguage: document.getElementById('pLang').value,
+        role: document.getElementById('pRole').value
+      };
+      try {
+        await apiCall('/users/profile', 'POST', data);
+        // Update local user data
+        const user = getUser();
+        user.profile = data;
+        user.isProfileComplete = true;
+        localStorage.setItem('hs_user', JSON.stringify(user));
+        showToast('Profile saved! Welcome to HandSpeak AI 🤟', 'success');
+        setTimeout(() => { window.location.href = '/pages/dashboard.html'; }, 1000);
+      } catch (err) {
+        document.getElementById('profileError').textContent = err.message;
+        document.getElementById('profileError').classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Complete Registration</span><span>🎉</span>';
+      }
+    }
+  </script>
+</body>
+</html>
